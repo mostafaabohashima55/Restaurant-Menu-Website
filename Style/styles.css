@@ -1,0 +1,346 @@
+/* Restaurant Menu App Styles */
+
+:root {
+  --primary-color: #c85a3a;
+  --secondary-color: #f4e4d7;
+  --accent-color: #2c2c2c;
+  --light-bg: #f9f7f4;
+  --text-dark: #1a1a1a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--light-bg);
+}
+
+/* Navigation */
+.navbar {
+  background-color: var(--accent-color) !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+  height: 70px;
+  width: 70px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+
+.brand-color {
+  color: var(--primary-color) !important;
+  font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+  color: #fff !important;
+  margin-left: 1rem;
+  transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--primary-color) !important;
+}
+
+/* Hero Section */
+.hero-section {
+  height: 500px;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("../Photos/abendbrot-939435_1920.jpg") center / cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #a84a2a !important;
+  border-color: #a84a2a !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(200, 90, 58, 0.3);
+}
+
+.btn-success {
+  background-color: #27ae60 !important;
+  border-color: #27ae60 !important;
+}
+
+.btn-success:hover {
+  background-color: #229954 !important;
+  border-color: #229954 !important;
+}
+
+/* Cards */
+.card {
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-title {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.card-text {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Featured Dishes Section */
+.bg-light {
+  background-color: var(--light-bg) !important;
+}
+
+/* Menu Items Grid */
+/* ✅ تنظيم عرض الكروت بشكل احترافي */
+#menuItems {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* توسيط الكروت في المنتصف */
+  gap: 30px; /* مسافة بين الكروت */
+  padding: 20px 0;
+}
+
+/* ✅ كل صف يحتوي على 3 كروت متساوية العرض */
+#menuItems > .col-md-4 {
+  flex: 0 0 calc(33.333% - 30px); /* 3 كروت في الصف */
+  max-width: calc(33.333% - 30px);
+  display: flex;
+  justify-content: center;
+}
+
+/* ✅ تصميم الكارت */
+.menu-card {
+  width: 100%;
+  max-width: 340px;
+  background: #ffffff;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ✅ صورة الكارت */
+.menu-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+/* ✅ النصوص داخل الكارت */
+.menu-card .card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.menu-card .card-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.menu-card .card-text {
+  color: #666;
+  font-size: 0.95rem;
+  flex-grow: 1;
+  margin-bottom: 15px;
+}
+
+/* ✅ السعر والتصنيف */
+.price-display {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #28a745;
+  margin-bottom: 10px;
+}
+
+.category-badge {
+  background-color: #fff3cd;
+  color: #856404;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* ✅ الأزرار */
+.menu-card .d-flex {
+  display: flex;
+  gap: 10px;
+}
+
+.menu-card .btn {
+  flex: 1;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+
+/* Forms */
+.form-control,
+.form-select {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.75rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(200, 90, 58, 0.25);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--accent-color);
+  margin-bottom: 0.5rem;
+}
+
+/* Table */
+.table {
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table thead {
+  background-color: var(--accent-color) !important;
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--light-bg);
+}
+
+/* Toast */
+.toast {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.toast-body {
+  padding: 1rem;
+  font-weight: 500;
+}
+
+.toast.success {
+  border-left: 4px solid #27ae60;
+}
+
+.toast.error {
+  border-left: 4px solid #e74c3c;
+}
+
+/* Footer */
+footer {
+  background-color: var(--accent-color) !important;
+  margin-top: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    height: 300px;
+  }
+
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .navbar-nav .nav-link {
+    margin-left: 0;
+    padding: 0.5rem 0;
+  }
+
+  .table-responsive {
+    font-size: 0.9rem;
+  }
+}
+
+/* Spinner */
+.spinner-border {
+  color: var(--primary-color) !important;
+}
+
+/* Badge */
+.badge {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.65rem;
+}
+
+/* Price Display */
+.price-display {
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+/* Category Badge */
+.category-badge {
+  background-color: var(--secondary-color);
+  color: var(--accent-color);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
